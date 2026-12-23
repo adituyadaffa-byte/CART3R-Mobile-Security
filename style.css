@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#eee;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;margin:25px 0 35px}
+h1{color:#ff2525;font-size:27px}
+h1 span{color:white}
+header p{color:#777;font-size:11px;letter-spacing:3px}
+.panel{
+ background:#151515;border:1px solid #492020;
+ border-radius:12px;padding:20px;margin:15px 0;
+ box-shadow:0 0 15px #ff000015;
+}
+h2{color:#ff3333;font-size:16px}
+.status{color:#00e676;font-weight:bold}
+button{
+ background:#c90000;color:white;border:0;
+ padding:13px;border-radius:7px;
+ font-weight:bold;width:100%;margin-top:10px;
+}
+input{
+ width:100%;padding:13px;background:#080808;
+ border:1px solid #772222;color:white;
+ border-radius:7px;margin-top:10px;
+}
+pre{white-space:pre-wrap;color:#ff5555}
+#password{overflow-wrap:anywhere;color:#00e676}

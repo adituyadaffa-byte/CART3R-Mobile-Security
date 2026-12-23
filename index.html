@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>CART3R Mobile Security</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>CART3R<span> SECURITY</span></h1>
+<p>ANDROID SECURITY COMMAND CENTER</p>
+</header>
+<main>
+<section class="panel">
+<h2>SECURITY STATUS</h2>
+<p class="status">● SYSTEM READY</p>
+<p>Dashboard keamanan lokal aktif.</p>
+<button onclick="audit()">JALANKAN AUDIT</button>
+<div id="result"></div>
+</section>
+<section class="panel">
+<h2>PASSWORD GENERATOR</h2>
+<button onclick="generate()">GENERATE PASSWORD</button>
+<p id="password">Belum dibuat</p>
+</section>
+<section class="panel">
+<h2>COMMAND TERMINAL</h2>
+<input id="command" placeholder="Ketik /help">
+<button onclick="runCommand()">EXECUTE</button>
+<pre id="output">CART3R TERMINAL READY</pre>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
