@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>CART3R Mobile Security</title>
+<title>CART3R Mobile Security 3.0</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
@@ -20,23 +20,56 @@
 <main>
 
 <section class="panel">
+  <h2>📊 ADVANCED SECURITY DASHBOARD</h2>
+  <p id="dashboardStatus">SYSTEM: INITIALIZING...</p>
+  <p id="dashboardNetwork">NETWORK: CHECKING...</p>
+  <p id="dashboardLogs">ACTIVITY LOGS: 0</p>
+  <button onclick="refreshDashboard()">REFRESH DASHBOARD</button>
+</section>
+
+<section class="panel">
   <h2>🛡️ SECURITY SCANNER</h2>
   <p>DEVICE SECURITY CHECKLIST</p>
-
   <label><input type="checkbox" class="security-check"> Android sudah diperbarui</label>
   <label><input type="checkbox" class="security-check"> Kunci layar sudah aktif</label>
   <label><input type="checkbox" class="security-check"> Izin aplikasi sudah diperiksa</label>
   <label><input type="checkbox" class="security-check"> Tidak memasang APK mencurigakan</label>
-
   <button onclick="scanSecurity()">START SECURITY SCAN</button>
   <pre id="scanResult">SCANNER STANDBY...</pre>
 </section>
 
 <section class="panel">
-  <h2>🌐 NETWORK SCANNER</h2>
+  <h2>🌐 NETWORK MONITOR</h2>
   <p id="networkStatus">NETWORK: CHECKING...</p>
   <p id="connectionInfo">Connection information unavailable.</p>
+  <p id="networkChanges">NETWORK EVENTS: 0</p>
   <button onclick="checkNetwork()">CHECK NETWORK</button>
+</section>
+
+<section class="panel">
+  <h2>🔐 PASSWORD GENERATOR</h2>
+  <button onclick="generate()">GENERATE PASSWORD</button>
+  <p id="password">Belum dibuat</p>
+</section>
+
+<section class="panel">
+  <h2>🗝️ ENCRYPTED PASSWORD VAULT</h2>
+  <p>Vault menyimpan data terenkripsi di perangkat ini.</p>
+  <input id="vaultMaster" type="password" placeholder="Master password">
+  <input id="vaultName" type="text" placeholder="Nama akun / layanan">
+  <input id="vaultSecret" type="password" placeholder="Password akun">
+  <button onclick="saveVault()">SAVE ENCRYPTED ENTRY</button>
+  <button onclick="loadVault()">UNLOCK VAULT</button>
+  <button onclick="lockVault()">LOCK VAULT</button>
+  <div id="vaultResult">VAULT LOCKED</div>
+  <div id="vaultEntries"></div>
+</section>
+
+<section class="panel">
+  <h2>📜 ACTIVITY LOGS</h2>
+  <p id="logCount">TOTAL EVENTS: 0</p>
+  <pre id="activityLogs">NO ACTIVITY YET</pre>
+  <button onclick="clearLogs()">CLEAR LOGS</button>
 </section>
 
 <section class="panel">
@@ -50,32 +83,27 @@
 </section>
 
 <section class="panel">
-  <h2>📱 APP IDENTITY</h2>
-  <p>APPLICATION: CART3R MOBILE SECURITY</p>
-  <p>VERSION: 2.0.0</p>
-  <p>PLATFORM: ANDROID WEB APP</p>
-  <p>STATUS: ACTIVE</p>
-  <p>APP ICON:</p>
-  <img src="icon.svg" alt="CART3R App Icon" width="80" height="80">
-</section>
-
-<section class="panel">
-  <h2>🔐 PASSWORD GENERATOR</h2>
-  <button onclick="generate()">GENERATE PASSWORD</button>
-  <p id="password">Belum dibuat</p>
-</section>
-
-<section class="panel">
   <h2>⌨️ COMMAND TERMINAL</h2>
   <input id="command" placeholder="Ketik /help">
   <button onclick="runCommand()">EXECUTE</button>
   <pre id="output">CART3R TERMINAL READY</pre>
 </section>
 
+<section class="panel">
+  <h2>📱 APP IDENTITY</h2>
+  <p>APPLICATION: CART3R MOBILE SECURITY</p>
+  <p>VERSION: 3.0.0</p>
+  <p>PLATFORM: ANDROID WEB APP</p>
+  <p>STATUS: ACTIVE</p>
+  <p>APP ICON:</p>
+  <img src="icon.svg" alt="CART3R App Icon" width="80" height="80">
+</section>
+
 </main>
 
 <footer>
   <p>CART3R MOBILE SECURITY © 2026</p>
+  <p>VERSION 3.0.0</p>
 </footer>
 
 <script src="app.js"></script>

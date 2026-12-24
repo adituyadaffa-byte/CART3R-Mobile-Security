@@ -198,3 +198,51 @@ footer {
     padding: 15px;
   }
 }
+/* CART3R VERSION 3.0 */
+
+#dashboardStatus,
+#dashboardNetwork,
+#dashboardLogs,
+#vaultResult,
+#vaultEntries,
+#activityLogs,
+#networkChanges {
+  color: var(--green);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+#vaultEntries,
+#activityLogs {
+  background: #030303;
+  border: 1px solid #500000;
+  border-radius: 6px;
+  padding: 12px;
+  min-height: 45px;
+}
+
+#vaultEntries {
+  user-select: text;
+}
+
+.panel button {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.panel button:hover {
+  box-shadow: 0 0 12px red;
+}
+
+input[type="password"],
+input[type="text"] {
+  margin-top: 10px;
+}
+
+.light-theme #vaultEntries,
+.light-theme #activityLogs {
+  background: #eeeeee;
+  color: #006622;
+}	
