@@ -1,4 +1,4 @@
-const CACHE = "cart3r-security-v2";
+const CACHE = "cart3r-security-v3";
 
 const FILES = [
   "./",
