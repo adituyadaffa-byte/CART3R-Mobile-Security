@@ -2,37 +2,82 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>CART3R Mobile Security</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header>
-<h1>CART3R<span> SECURITY</span></h1>
-<p>ANDROID SECURITY COMMAND CENTER</p>
+  <h1>CART3R<span> SECURITY</span></h1>
+  <p>MOBILE SECURITY COMMAND CENTER</p>
+  <p id="clock">SYSTEM INITIALIZING...</p>
 </header>
+
 <main>
+
 <section class="panel">
-<h2>SECURITY STATUS</h2>
-<p class="status">● SYSTEM READY</p>
-<p>Dashboard keamanan lokal aktif.</p>
-<button onclick="audit()">JALANKAN AUDIT</button>
-<div id="result"></div>
+  <h2>🛡️ SECURITY SCANNER</h2>
+  <p>DEVICE SECURITY CHECKLIST</p>
+
+  <label><input type="checkbox" class="security-check"> Android sudah diperbarui</label>
+  <label><input type="checkbox" class="security-check"> Kunci layar sudah aktif</label>
+  <label><input type="checkbox" class="security-check"> Izin aplikasi sudah diperiksa</label>
+  <label><input type="checkbox" class="security-check"> Tidak memasang APK mencurigakan</label>
+
+  <button onclick="scanSecurity()">START SECURITY SCAN</button>
+  <pre id="scanResult">SCANNER STANDBY...</pre>
 </section>
+
 <section class="panel">
-<h2>PASSWORD GENERATOR</h2>
-<button onclick="generate()">GENERATE PASSWORD</button>
-<p id="password">Belum dibuat</p>
+  <h2>🌐 NETWORK SCANNER</h2>
+  <p id="networkStatus">NETWORK: CHECKING...</p>
+  <p id="connectionInfo">Connection information unavailable.</p>
+  <button onclick="checkNetwork()">CHECK NETWORK</button>
 </section>
+
 <section class="panel">
-<h2>COMMAND TERMINAL</h2>
-<input id="command" placeholder="Ketik /help">
-<button onclick="runCommand()">EXECUTE</button>
-<pre id="output">CART3R TERMINAL READY</pre>
+  <h2>⚙️ SETTINGS</h2>
+  <label>
+    <input type="checkbox" id="themeToggle">
+    Aktifkan tema terang
+  </label>
+  <button onclick="resetSettings()">RESET SETTINGS</button>
+  <p id="settingsResult">APPLICATION SETTINGS</p>
 </section>
+
+<section class="panel">
+  <h2>📱 APP IDENTITY</h2>
+  <p>APPLICATION: CART3R MOBILE SECURITY</p>
+  <p>VERSION: 1.0.0</p>
+  <p>PLATFORM: ANDROID WEB APP</p>
+  <p>STATUS: ACTIVE</p>
+  <p>APP ICON:</p>
+  <img src="icon.svg" alt="CART3R App Icon" width="80" height="80">
+</section>
+
+<section class="panel">
+  <h2>🔐 PASSWORD GENERATOR</h2>
+  <button onclick="generate()">GENERATE PASSWORD</button>
+  <p id="password">Belum dibuat</p>
+</section>
+
+<section class="panel">
+  <h2>⌨️ COMMAND TERMINAL</h2>
+  <input id="command" placeholder="Ketik /help">
+  <button onclick="runCommand()">EXECUTE</button>
+  <pre id="output">CART3R TERMINAL READY</pre>
+</section>
+
 </main>
+
+<footer>
+  <p>CART3R MOBILE SECURITY © 2026</p>
+</footer>
+
 <script src="app.js"></script>
 </body>
 </html>
