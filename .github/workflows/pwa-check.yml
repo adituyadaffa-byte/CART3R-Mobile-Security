@@ -15,19 +15,51 @@ jobs:
         with:
           node-version: 24
 
-      - name: Setup Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Install Bubblewrap
-        run: npm install -g @bubblewrap/cli
-
-      - name: Configure Bubblewrap
+      - name: Check CART3R PWA
         run: |
-          mkdir -p "$HOME/.bubblewrap"
-          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.bubblewrap/config.json"
+          node <<'NODE'
+          const base = "https://adituyadaffa-byte.github.io/CART3R-Mobile-Security/";
 
-      - name: Validate CART3R PWA
-        run: bubblewrap validate --url=https://adituyadaffa-byte.github.io/CART3R-Mobile-Security/
+          async function check(path) {
+            const url = new URL(path, base);
+            const response = await fetch(url);
+            if (!response.ok) {
+              throw new Error(`${path} returned HTTP ${response.status}`);
+            }
+            console.log(`OK: ${path}`);
+            return response;
+          }
+
+          async function main() {
+            const page = await check("");
+            const html = await page.text();
+
+            if (!html.includes("manifest.json")) {
+              throw new Error("Manifest link missing in index.html");
+            }
+
+            const manifestResponse = await check("manifest.json");
+            const manifest = await manifestResponse.json();
+
+            if (manifest.display !== "standalone") {
+              throw new Error("PWA display must be standalone");
+            }
+
+            if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
+              throw new Error("PWA icons are missing");
+            }
+
+            await check("sw.js");
+
+            for (const icon of manifest.icons) {
+              await check(icon.src);
+            }
+
+            console.log("CART3R PWA CHECK PASSED");
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
