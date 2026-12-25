@@ -1,4 +1,4 @@
-const CACHE = "cart3r-security-v4";
+const CACHE = "cart3r-security-v5";
 
 const FILES = [
   "./",
@@ -6,7 +6,9 @@ const FILES = [
   "./style.css",
   "./app.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./cart3r-manager-icon-192.png",
+  "./cart3r-manager-icon-512.png"
 ];
 
 self.addEventListener("install", event => {
